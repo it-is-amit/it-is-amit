@@ -504,48 +504,72 @@ MINI_W, MINI_H = 277, 104     # mini card, three per row
 
 
 def social_card(theme, slug, name, handle, full=False):
-    """One contact card as a standalone image, ready to wrap in an anchor."""
+    """One contact card, drawn full bleed.
+
+    The image IS the card: gradient fills the whole canvas, corners are rounded
+    by clipping to a rounded rect at the very edge. There is no inner panel and
+    no visible inset, so the card cannot look like "an image with a card inside".
+    """
     t = THEMES[theme]
     uid = "d" if theme == "dark" else "l"
     W = WIDE_W if full else CARD_W
     H = CARD_H
+    R = 18
     ink = t["brand"].get(slug, t["accent2"])
     if slug == "link":
         ink = t["accent2"]
 
+    # body gradient so the fill has depth rather than reading as a flat plate
+    body = f"cg-{slug}-{uid}"
+
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{name}, {handle}">']
     parts.append(defs(t, uid))
-    parts.append(f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>')
+    parts.append(f"""  <defs>
+    <linearGradient id="{body}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{t['glass']}"/>
+      <stop offset="1" stop-color="{t['tile']}"/>
+    </linearGradient>
+    <clipPath id="clip-{slug}-{uid}">
+      <rect x="0.6" y="0.6" width="{W - 1.2}" height="{H - 1.2}" rx="{R}"/>
+    </clipPath>
+  </defs>""")
+
+    # everything below is clipped to the rounded card shape, full bleed
+    parts.append(f'<g clip-path="url(#clip-{slug}-{uid})">')
+    parts.append(f'<rect width="{W}" height="{H}" fill="url(#{body})"/>')
     parts.append(blobs(t, uid, W, H, [
-        (W * 0.12, H * 0.1, 190, 130, "b1", 23),
-        (W * 0.9, H, 190, 140, "b3", 27),
+        (W * 0.1, H * 0.05, 200, 140, "b1", 23),
+        (W * 0.92, H, 200, 150, "b3", 27),
     ]))
-    parts.append(glass_card(6, 6, W - 12, H - 12, t, uid, r=18))
+    parts.append("</g>")
+    # hairline edge on top of the clipped fill
+    parts.append(f'<rect x="0.6" y="0.6" width="{W - 1.2}" height="{H - 1.2}" rx="{R}" fill="none" '
+                 f'stroke="url(#edge-{uid})" stroke-width="1.2"/>')
 
     # icon chip
-    isz = 34
+    isz = 36
     bx, by = 22, 20
-    parts.append(f'<rect x="{bx}" y="{by}" width="{isz}" height="{isz}" rx="10" fill="{ink}" fill-opacity="0.14" '
-                 f'stroke="url(#edge-{uid})" stroke-width="1"/>')
+    parts.append(f'<rect x="{bx}" y="{by}" width="{isz}" height="{isz}" rx="11" fill="{ink}" fill-opacity="0.16" '
+                 f'stroke="{ink}" stroke-opacity="0.32" stroke-width="1"/>')
     if slug == "link":
         cx, cy = bx + isz / 2, by + isz / 2
         parts.append(f'<g stroke="{ink}" stroke-width="2" stroke-linecap="round" fill="none">'
-                     f'<path d="M{cx - 6.5} {cy + 1} a5 5 0 0 1 0 -7 l3.2 -3.2"/>'
-                     f'<path d="M{cx + 6.5} {cy - 1} a5 5 0 0 1 0 7 l-3.2 3.2"/>'
-                     f'<path d="M{cx - 4} {cy + 4} l8 -8"/></g>')
+                     f'<path d="M{cx - 7} {cy + 1} a5.5 5.5 0 0 1 0 -7.5 l3.4 -3.4"/>'
+                     f'<path d="M{cx + 7} {cy - 1} a5.5 5.5 0 0 1 0 7.5 l-3.4 3.4"/>'
+                     f'<path d="M{cx - 4.2} {cy + 4.2} l8.4 -8.4"/></g>')
     else:
         parts.append(icon(slug, bx + (isz - isz * 0.56) / 2, by + (isz - isz * 0.56) / 2,
                           isz * 0.56, ink))
 
     # name + handle
-    ns = 15.5
-    parts.append(text_paths(name, INTER[700], ns, bx + isz + 13, by + 15, 0.2, t["ink"])[0])
-    parts.append(text_paths(handle, INTER[500], 12.5,
-                            bx + isz + 13, by + 32, 0.1, t["muted"])[0])
+    parts.append(text_paths(name, INTER[700], 16, bx + isz + 14, by + 16, 0.2, t["ink"])[0])
+    parts.append(text_paths(handle, INTER[500], 12.5, bx + isz + 14, by + 34, 0.1, t["muted"])[0])
 
-    arrow_x = W - 34
-    parts.append(f'<path d="M{arrow_x} {H - 36} l7 6 l-7 6" stroke="{t["accent"]}" '
-                 f'stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    # arrow, vertically centred so the card reads as one balanced unit
+    arrow_x = W - 36
+    arrow_y = H / 2 - 6
+    parts.append(f'<path d="M{arrow_x} {arrow_y} l7 6 l-7 6" stroke="{t["accent"]}" '
+                 f'stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 
     parts.append("</svg>")
     return "\n".join(parts)
