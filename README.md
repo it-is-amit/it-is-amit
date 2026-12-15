@@ -30,59 +30,43 @@ Five years in frontend, four of them in **React, Next.js and TypeScript**. I sta
 
 <div align="center">
 
-<table width="100%">
-<tr>
-<td width="50%" align="center">
 <a href="https://github.com/it-is-amit">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-github-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-github-light.png">
-  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-github-light.png" alt="GitHub, it-is-amit" width="100%">
+  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-github-light.png" alt="GitHub, it-is-amit" width="49%">
 </picture>
 </a>
-</td>
-<td width="50%" align="center">
 <a href="https://www.linkedin.com/in/amit-verma-2a46971b4/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-linkedin-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-linkedin-light.png">
-  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-linkedin-light.png" alt="LinkedIn, amit-verma" width="100%">
+  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-linkedin-light.png" alt="LinkedIn, amit-verma" width="49%">
 </picture>
 </a>
-</td>
-</tr>
-<tr>
-<td width="50%" align="center">
+<br/><br/>
 <a href="https://portfolio-itisamit.vercel.app/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-link-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-link-light.png">
-  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-link-light.png" alt="Portfolio, portfolio-itisamit.vercel.app" width="100%">
+  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-link-light.png" alt="Portfolio, portfolio-itisamit.vercel.app" width="49%">
 </picture>
 </a>
-</td>
-<td width="50%" align="center">
 <a href="https://www.instagram.com/it_is_amit">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-instagram-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-instagram-light.png">
-  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-instagram-light.png" alt="Instagram, it_is_amit" width="100%">
+  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-instagram-light.png" alt="Instagram, it_is_amit" width="49%">
 </picture>
 </a>
-</td>
-</tr>
-<tr>
-<td colspan="2" align="center">
+<br/><br/>
 <a href="mailto:amverma1204t@gmail.com">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-gmail-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-gmail-light.png">
-  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-gmail-light.png" alt="Email, amverma1204t@gmail.com" width="100%">
+  <img src="https://raw.githubusercontent.com/it-is-amit/it-is-amit/main/assets/social-gmail-light.png" alt="Email, amverma1204t@gmail.com" width="98%">
 </picture>
 </a>
-</td>
-</tr>
-</table>
 
 </div>
 
